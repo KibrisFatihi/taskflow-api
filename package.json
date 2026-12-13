@@ -1,0 +1,28 @@
+{
+  "name": "taskflow-api",
+  "version": "1.0.0",
+  "description": "Taskflow - Görev ve Proje Yönetim Sistemi REST API (Node.js + Express + JSON File Storage)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "echo \"Tests not configured yet\" && exit 0"
+  },
+  "keywords": [
+    "task-management",
+    "rest-api",
+    "express",
+    "nodejs",
+    "json-storage"
+  ],
+  "author": "Taskflow Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
