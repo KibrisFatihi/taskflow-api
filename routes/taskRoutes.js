@@ -1,71 +1,30 @@
-/**
- * Task Routes
- * -----------
- * Görevlerle ilgili tüm HTTP endpoint'lerini tanımlar.
- * Middleware'leri (logger, validator) bu katmanda bağlar.
- */
+// Task Routes - Görev endpoint'lerini tanımlar
 
 const express = require('express');
 const router = express.Router();
 
 const taskController = require('../controllers/taskController');
-const { validateCreate, validateUpdate, validateId } = require('../middlewares/validator');
+const { validateCreateTask, validateUpdateTask, validateId } = require('../middlewares/validator');
 
-/**
- * @route   GET /tasks
- * @desc    Tüm görevleri listele (filtreleme, arama, sayfalama, sıralama destekli)
- * @query   status, priority, assignee, keyword, page, limit, sort, order
- * @access  Public
- */
+// Tüm görevleri listele (filtreleme, arama, sayfalama, sıralama)
 router.get('/', taskController.getAllTasks);
 
-/**
- * @route   GET /tasks/search
- * @desc    Anahtar kelime ile görev ara (başlık ve açıklamada)
- * @query   keyword (zorunlu)
- * @access  Public
- */
+// Anahtar kelime ile ara
 router.get('/search', taskController.searchTasks);
 
-/**
- * @route   GET /tasks/assignee/:name
- * @desc    Belirli bir atanan kişiye göre görevleri listele
- * @param   name - Atanan kişinin adı
- * @access  Public
- */
+// Atanana göre listele
 router.get('/assignee/:name', taskController.getTasksByAssignee);
 
-/**
- * @route   GET /tasks/:id
- * @desc    ID ile tek bir görev getir
- * @param   id - Görev UUID'si
- * @access  Public
- */
+// ID ile tek görev getir
 router.get('/:id', validateId, taskController.getTaskById);
 
-/**
- * @route   POST /tasks
- * @desc    Yeni görev oluştur
- * @body    title, description, priority, assignee, status (opsiyonel)
- * @access  Public
- */
-router.post('/', validateCreate, taskController.createTask);
+// Yeni görev oluştur
+router.post('/', validateCreateTask, taskController.createTask);
 
-/**
- * @route   PUT /tasks/:id
- * @desc    Görev güncelle (tam güncelleme)
- * @param   id - Görev UUID'si
- * @body    title, description, status, priority, assignee (tümü opsiyonel)
- * @access  Public
- */
-router.put('/:id', validateId, validateUpdate, taskController.updateTask);
+// Görev güncelle
+router.put('/:id', validateId, validateUpdateTask, taskController.updateTask);
 
-/**
- * @route   DELETE /tasks/:id
- * @desc    Görev sil
- * @param   id - Görev UUID'si
- * @access  Public
- */
+// Görev sil
 router.delete('/:id', validateId, taskController.deleteTask);
 
 module.exports = router;

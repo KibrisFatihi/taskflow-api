@@ -1,35 +1,21 @@
-/**
- * TASKFLOW API - Server Entry Point
- * ----------------------------------
- * Express uygulamasının başlatıldığı, middleware zincirinin kurulduğu,
- * route'ların bağlandığı ve sunucunun dinlemeye başlandığı ana dosya.
- */
+// TASKFLOW API - Server Entry Point
+// Express uygulamasını başlatır, middleware zincirini kurar, route'ları bağlar
 
 const express = require('express');
 const path = require('path');
 const fs = require('fs');
 
-// ---- YEREL MODÜLLER ----
 const logger = require('./middlewares/logger');
 const taskRoutes = require('./routes/taskRoutes');
 const reportRoutes = require('./routes/reportRoutes');
 
-// ---- UYGULAMA KURULUMU ----
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// ---- GLOBAL MIDDLEWARE'LER ----
-
-// JSON body parser (Express 4.16+ built-in)
-app.use(express.json({ limit: '10kb' })); // 10KB limit untuk güvenlik
-
-// URL-encoded parser (form verileri için)
+app.use(express.json({ limit: '10kb' }));
 app.use(express.urlencoded({ extended: true, limit: '10kb' }));
-
-// Logger middleware (tüm istekler için)
 app.use(logger);
 
-// Güvenlik başlıkları (basit koruma)
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'DENY');
@@ -37,18 +23,12 @@ app.use((req, res, next) => {
   next();
 });
 
-// ---- STATIC DOSYALAR (Opsiyonel - API dokümantasyonu için) ----
-// app.use(express.static(path.join(__dirname, 'public')));
-
-// ---- ROUTE BAĞLAMALARI ----
-
-// Ana endpoint - API bilgisi
 app.get('/', (req, res) => {
   res.json({
     name: 'Taskflow API',
     version: '1.0.0',
     description: 'Görev ve Proje Yönetim Sistemi REST API',
-    documentation: '/api-docs', // Swagger/OpenAPI eklenirse
+    documentation: '/api-docs',
     endpoints: {
       tasks: {
         base: '/tasks',
@@ -78,13 +58,9 @@ app.get('/', (req, res) => {
   });
 });
 
-// Task routes
 app.use('/tasks', taskRoutes);
-
-// Report routes
 app.use('/reports', reportRoutes);
 
-// ---- 404 HANDLER (Tanım olmayan route'lar) ----
 app.use((req, res) => {
   res.status(404).json({
     success: false,
@@ -93,11 +69,9 @@ app.use((req, res) => {
   });
 });
 
-// ---- GLOBAL ERROR HANDLER ----
 app.use((err, req, res, next) => {
-  console.error('\x1b[31m[GLOBAL ERROR]\x1b[0m', err.stack || err.message);
+  console.error('[GLOBAL ERROR]', err.stack || err.message);
 
-  // JSON parse hatası
   if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
     return res.status(400).json({
       success: false,
@@ -105,7 +79,6 @@ app.use((err, req, res, next) => {
     });
   }
 
-  // Genel hata
   res.status(err.status || 500).json({
     success: false,
     message: err.message || 'İç sunucu hatası',
@@ -113,64 +86,31 @@ app.use((err, req, res, next) => {
   });
 });
 
-// ---- SUNUCU BAŞLATMA ----
-function startServer() {
-  // Logs klasörü yoksa oluştur
-  const logsDir = path.join(__dirname, 'logs');
-  if (!fs.existsSync(logsDir)) {
-    fs.mkdirSync(logsDir, { recursive: true });
-  }
-
-  // Data klasörü yoksa oluştur
-  const dataDir = path.join(__dirname, 'data');
-  if (!fs.existsSync(dataDir)) {
-    fs.mkdirSync(dataDir, { recursive: true });
-  }
-
-  // tasks.json yoksa oluştur
-  const tasksFile = path.join(dataDir, 'tasks.json');
-  if (!fs.existsSync(tasksFile)) {
-    fs.writeFileSync(tasksFile, '[]', 'utf-8');
-  }
-
-  const server = app.listen(PORT, () => {
-    console.log('\x1b[32m╔══════════════════════════════════════════════════════════════╗\x1b[0m');
-    console.log('\x1b[32m║                    TASKFLOW API v1.0.0                        ║\x1b[0m');
-    console.log('\x1b[32m╠══════════════════════════════════════════════════════════════╣\x1b[0m');
-    console.log('\x1b[32m║\x1b[0m  Server running at \x1b[36mhttp://localhost:' + PORT + '\x1b[0m');
-    console.log('\x1b[32m║\x1b[0m  Environment: \x1b[33m' + (process.env.NODE_ENV || 'development') + '\x1b[0m');
-    console.log('\x1b[32m║\x1b[0m  Data store: \x1b[36m' + tasksFile + '\x1b[0m');
-    console.log('\x1b[32m║\x1b[0m  Log file: \x1b[36m' + path.join(logsDir, 'access.log') + '\x1b[0m');
-    console.log('\x1b[32m╚══════════════════════════════════════════════════════════════╝\x1b[0m');
-    console.log('');
-    console.log('  \x1b[90mQuick test:\x1b[0m');
-    console.log('  \x1b[90m  curl http://localhost:' + PORT + '/\x1b[0m');
-    console.log('  \x1b[90m  curl -X POST http://localhost:' + PORT + '/tasks \\\x1b[0m');
-    console.log('  \x1b[90m    -H "Content-Type: application/json" \\\x1b[0m');
-    console.log('  \x1b[90m    -d \'{"title":"Test","description":"Test task","priority":"high","assignee":"John"}\'\x1b[0m');
-    console.log('');
-  });
-
-  // Graceful shutdown
-  process.on('SIGTERM', () => gracefulShutdown(server));
-  process.on('SIGINT', () => gracefulShutdown(server));
+const logsDir = path.join(__dirname, 'logs');
+if (!fs.existsSync(logsDir)) {
+  fs.mkdirSync(logsDir, { recursive: true });
 }
 
-function gracefulShutdown(server) {
-  console.log('\n\x1b[33m[SHUTDOWN] Graceful shutdown başlatılıyor...\x1b[0m');
-  server.close(() => {
-    console.log('\x1b[32m[SHUTDOWN] Sunucu kapatıldı.\x1b[0m');
-    process.exit(0);
-  });
-
-  // 10 saniye sonra zorla kapat
-  setTimeout(() => {
-    console.error('\x1b[31m[SHUTDOWN] Zorla kapatılıyor...\x1b[0m');
-    process.exit(1);
-  }, 10000);
+const dataDir = path.join(__dirname, 'data');
+if (!fs.existsSync(dataDir)) {
+  fs.mkdirSync(dataDir, { recursive: true });
 }
 
-// Uygulamayı başlat
-startServer();
+const tasksFile = path.join(dataDir, 'tasks.json');
+if (!fs.existsSync(tasksFile)) {
+  fs.writeFileSync(tasksFile, '[]', 'utf-8');
+}
 
-module.exports = app; // Testler için export
+app.listen(PORT, () => {
+  console.log('TASKFLOW API v1.0.0');
+  console.log(`Server running at http://localhost:${PORT}`);
+  console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
+  console.log(`Data store: ${tasksFile}`);
+  console.log(`Log file: ${path.join(logsDir, 'access.log')}`);
+  console.log('');
+  console.log('Quick test:');
+  console.log(`  curl http://localhost:${PORT}/`);
+  console.log(`  curl -X POST http://localhost:${PORT}/tasks \\`);
+  console.log(`    -H "Content-Type: application/json" \\`);
+  console.log(`    -d '{"title":"Test","description":"Test task","priority":"high","assignee":"John"}'`);
+});

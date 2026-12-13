@@ -1,21 +1,10 @@
-/**
- * Report Controller
- * ----------------
- * Sistem raporlama endpoint'leri:
- * - Tamamlanan görevler
- * - Bekleyen görevler
- * - Genel sistem özeti (dashboard için ideal)
- */
+// Report Controller - Raporlama endpoint'leri: tamamlanan, bekleyen, özet
 
 const fs = require('fs').promises;
 const path = require('path');
 
 const DATA_FILE = path.join(__dirname, '..', 'data', 'tasks.json');
 
-/**
- * JSON dosyasından tüm görevleri okur
- * @returns {Promise<Array>} Görev listesi
- */
 async function readTasks() {
   try {
     const data = await fs.readFile(DATA_FILE, 'utf-8');
@@ -28,10 +17,7 @@ async function readTasks() {
   }
 }
 
-/**
- * Tamamlanan görevleri getir
- * GET /reports/completed
- */
+// Tamamlanan görevleri getir - GET /reports/completed
 async function getCompletedTasks(req, res) {
   try {
     const tasks = await readTasks();
@@ -52,10 +38,7 @@ async function getCompletedTasks(req, res) {
   }
 }
 
-/**
- * Bekleyen görevleri getir (pending + in-progress)
- * GET /reports/pending
- */
+// Bekleyen görevleri getir - GET /reports/pending
 async function getPendingTasks(req, res) {
   try {
     const tasks = await readTasks();
@@ -80,10 +63,7 @@ async function getPendingTasks(req, res) {
   }
 }
 
-/**
- * Genel sistem özeti
- * GET /reports/summary
- */
+// Genel sistem özeti - GET /reports/summary
 async function getSummary(req, res) {
   try {
     const tasks = await readTasks();

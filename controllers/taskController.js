@@ -1,11 +1,4 @@
-/**
- * Task Controller
- * ---------------
- * Görevlerle ilgili tüm iş mantığını içerir:
- * - Veri erişimi (JSON dosyası okuma/yazma)
- * - CRUD operasyonları
- * - Filtreleme, arama, sayfalama, sıralama
- */
+// Task Controller - Görev iş mantığı: veri erişimi, CRUD, filtreleme, arama, sayfalama
 
 const fs = require('fs').promises;
 const path = require('path');
@@ -13,16 +6,11 @@ const { v4: uuidv4 } = require('uuid');
 
 const DATA_FILE = path.join(__dirname, '..', 'data', 'tasks.json');
 
-/**
- * JSON dosyasından tüm görevleri okur
- * @returns {Promise<Array>} Görev listesi
- */
 async function readTasks() {
   try {
     const data = await fs.readFile(DATA_FILE, 'utf-8');
     return JSON.parse(data);
   } catch (error) {
-    // Dosya yoksa veya bozuksa boş dizi döndür
     if (error.code === 'ENOENT') {
       return [];
     }
@@ -30,22 +18,11 @@ async function readTasks() {
   }
 }
 
-/**
- * Görev listesini JSON dosyasına yazar
- * @param {Array} tasks - Yazılacak görev listesi
- * @returns {Promise<void>}
- */
 async function writeTasks(tasks) {
   await fs.writeFile(DATA_FILE, JSON.stringify(tasks, null, 2), 'utf-8');
 }
 
-/**
- * Tüm görevleri getir (filtreleme, arama, sayfalama, sıralama ile)
- * GET /tasks
- * GET /tasks?status=completed&priority=high&page=1&limit=10&sort=createdAt
- * GET /tasks/search?keyword=...
- * GET /tasks/assignee/:name
- */
+// Tüm görevleri getir - GET /tasks
 async function getAllTasks(req, res) {
   try {
     let tasks = await readTasks();
@@ -132,10 +109,7 @@ async function getAllTasks(req, res) {
   }
 }
 
-/**
- * Tek bir görevi ID ile getir
- * GET /tasks/:id
- */
+// Tek görevi ID ile getir - GET /tasks/:id
 async function getTaskById(req, res) {
   try {
     const tasks = await readTasks();
@@ -161,10 +135,7 @@ async function getTaskById(req, res) {
   }
 }
 
-/**
- * Yeni görev oluştur
- * POST /tasks
- */
+// Yeni görev oluştur - POST /tasks
 async function createTask(req, res) {
   try {
     const tasks = await readTasks();
@@ -196,10 +167,7 @@ async function createTask(req, res) {
   }
 }
 
-/**
- * Görev güncelle (tam güncelleme - PUT)
- * PUT /tasks/:id
- */
+// Görev güncelle - PUT /tasks/:id
 async function updateTask(req, res) {
   try {
     const tasks = await readTasks();
@@ -244,10 +212,7 @@ async function updateTask(req, res) {
   }
 }
 
-/**
- * Görev sil
- * DELETE /tasks/:id
- */
+// Görev sil - DELETE /tasks/:id
 async function deleteTask(req, res) {
   try {
     const tasks = await readTasks();
@@ -277,10 +242,7 @@ async function deleteTask(req, res) {
   }
 }
 
-/**
- * Atanana göre görevleri getir (alternatif endpoint)
- * GET /tasks/assignee/:name
- */
+// Atanana göre görevleri getir - GET /tasks/assignee/:name
 async function getTasksByAssignee(req, res) {
   try {
     const tasks = await readTasks();
@@ -304,10 +266,7 @@ async function getTasksByAssignee(req, res) {
   }
 }
 
-/**
- * Anahtar kelime ile arama (alternatif endpoint)
- * GET /tasks/search?keyword=...
- */
+// Anahtar kelime ile arama - GET /tasks/search?keyword=...
 async function searchTasks(req, res) {
   try {
     const tasks = await readTasks();
