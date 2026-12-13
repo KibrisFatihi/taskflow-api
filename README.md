@@ -434,3 +434,20 @@ rm logs/access.log
 ---
 
 **Taskflow API** — Temiz kod, modüler mimari, üretim hazır. 🚀
+
+## 📸 Postman Test Ekran Görüntüleri
+
+### 1. Görev Ekleme (POST /tasks)
+![POST Tasks](./screenshots/1-post-tasks.png)
+
+### 2. Görev Listeleme (GET /tasks)
+![GET Tasks](./screenshots/2-get-tasks.png)
+
+### 3. Görev Detayı (GET /tasks/:id)
+![GET Task Detail](./screenshots/3-get-task-detail.png)
+
+### 4. Görev Güncelleme (PUT /tasks/:id)
+![PUT Task](./screenshots/4-put-task.png)
+
+### 5. Görev Silme (DELETE /tasks/:id)
+![DELETE Task](./screenshots/5-delete-task.png)
