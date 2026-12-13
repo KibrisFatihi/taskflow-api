@@ -35,7 +35,7 @@ Proje; **temiz mimari (clean architecture)**, **separation of concerns** ve **pr
 ### 3.1 Klasör Yapısı ve Sorumluluklar
 
 ```
-Taskflow/
+taskflow-api/
 ├── server.js                 # Bootstrap, middleware chain, error handling
 ├── middlewares/
 │   ├── logger.js             # Request/response logging (console + file)
@@ -146,12 +146,12 @@ HTTP Request
 - **Middleware tabanlı:** `validator.js` merkezi doğrulama
 - **Create:** Tüm alanlar zorunlu, enum kontrolü
 - **Update:** Sadece gönderilen alanlar doğrulanır (partial update)
-- **ID:** UUID v4 format regex kontrolü
+- **ID:** `uuid` paketi (`validate`) ile UUID format kontrolü
 - **Global error handler:** JSON parse hataları, 404, 500 standart yanıt formatı
 
 ### 5.2 Logging
-- **Çift çıkış:** Console (renkli) + `logs/access.log` (dosya)
-- **Format:** `[ISO_TIMESTAMP] ▶ REQUEST METHOD /path - IP` / `◀ RESPONSE METHOD /path - STATUS - DURATIONms`
+- **Çift çıkış:** Console + `logs/access.log` (dosya)
+- **Format:** `[ISO_TIMESTAMP] REQUEST METHOD /path - IP: <ip>` / `[ISO_TIMESTAMP] RESPONSE METHOD /path - STATUS - DURATIONms`
 - **Non-blocking:** `fs.appendFile` async yazım
 
 ### 5.3 Güvenlik Başlıkları
@@ -215,7 +215,7 @@ docker run -d -p 3000:3000 -v $(pwd)/data:/app/data -v $(pwd)/logs:/app/logs tas
 ## 8. Ekip ve İletişim
 
 **Geliştirme Ekibi:** Backend Architecture Team  
-**Repo:** `github.com/your-org/taskflow-api`  
+**Repo:** `https://github.com/KibrisFatihi/taskflow-api`  
 **Issues:** GitHub Issues üzerinden hata bildirimi ve feature request  
 **Docs:** `/` endpoint'i API keşfi için self-documenting
 

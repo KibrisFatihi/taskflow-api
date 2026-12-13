@@ -28,7 +28,7 @@ app.get('/', (req, res) => {
     name: 'Taskflow API',
     version: '1.0.0',
     description: 'Görev ve Proje Yönetim Sistemi REST API',
-    documentation: '/api-docs',
+    repository: 'https://github.com/KibrisFatihi/taskflow-api',
     endpoints: {
       tasks: {
         base: '/tasks',

@@ -247,7 +247,7 @@ curl http://localhost:3000/tasks/00000000-0000-4000-8000-000000000000
 ```json
 [
   {
-    "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "id": "c8aa46f4-bbd9-40b8-b7e9-917465f5c27d",
     "title": "Proje Planlaması",
     "description": "Q1 sprint planlaması ve backlog grooming",
     "status": "completed",
@@ -256,7 +256,7 @@ curl http://localhost:3000/tasks/00000000-0000-4000-8000-000000000000
     "createdAt": "2026-01-01T09:00:00.000Z"
   },
   {
-    "id": "b2c3d4e5-f6a7-8901-bcde-f23456789012",
+    "id": "3415fb38-1275-4538-a0d5-13a14785c534",
     "title": "Veritabanı Şeması Tasarımı",
     "description": "Users, Tasks, Projects tabloları için ER diyagramı",
     "status": "in-progress",
@@ -265,7 +265,7 @@ curl http://localhost:3000/tasks/00000000-0000-4000-8000-000000000000
     "createdAt": "2026-01-02T10:30:00.000Z"
   },
   {
-    "id": "c3d4e5f6-a7b8-9012-cdef-345678901234",
+    "id": "dab08231-a319-48af-be1f-5c62e4cc552f",
     "title": "API Dokümantasyonu",
     "description": "Swagger/OpenAPI spec yazımı",
     "status": "pending",
@@ -274,7 +274,7 @@ curl http://localhost:3000/tasks/00000000-0000-4000-8000-000000000000
     "createdAt": "2026-01-03T11:15:00.000Z"
   },
   {
-    "id": "d4e5f6a7-b8c9-0123-defa-456789012345",
+    "id": "9357f31d-5a38-4987-9b1b-ff5a6e09eed4",
     "title": "Unit Test Kapsamı Artırma",
     "description": "Coverage %80'in üzerüne çıkarma",
     "status": "pending",
@@ -283,7 +283,7 @@ curl http://localhost:3000/tasks/00000000-0000-4000-8000-000000000000
     "createdAt": "2026-01-04T14:00:00.000Z"
   },
   {
-    "id": "e5f6a7b8-c9d0-1234-efab-567890123456",
+    "id": "7f7337f4-9e90-4445-bf54-c178adb04f69",
     "title": "CI/CD Pipeline Kurulumu",
     "description": "GitHub Actions ile deploy otomasyonu",
     "status": "completed",

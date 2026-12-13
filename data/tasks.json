@@ -1,6 +1,6 @@
 [
   {
-    "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "id": "c8aa46f4-bbd9-40b8-b7e9-917465f5c27d",
     "title": "Proje Planlaması ve Sprint 1 Hazırlığı",
     "description": "Q1 2026 sprint planlaması, backlog grooming ve kapazite hesaplaması. Stakeholder'larla önceliklendirme toplantısı yapılıp sprint hedefleri netleştirilecek.",
     "status": "completed",
@@ -10,7 +10,7 @@
     "updatedAt": "2026-01-05T16:30:00.000Z"
   },
   {
-    "id": "b2c3d4e5-f6a7-8901-bcde-f23456789012",
+    "id": "3415fb38-1275-4538-a0d5-13a14785c534",
     "title": "Veritabanı Şeması Tasarımı ve Migration Stratejisi",
     "description": "Users, Tasks, Projects, Comments tabloları için ER diyagramı oluşturulacak. PostgreSQL için migration scriptleri (Flyway/Liquibase) hazırlanacak. İndeks stratejisi ve foreign key constraint'leri belirlenecek.",
     "status": "in-progress",
@@ -20,7 +20,7 @@
     "updatedAt": "2026-01-10T14:22:00.000Z"
   },
   {
-    "id": "c3d4e5f6-a7b8-9012-cdef-345678901234",
+    "id": "dab08231-a319-48af-be1f-5c62e4cc552f",
     "title": "REST API Dokümantasyonu (OpenAPI/Swagger)",
     "description": "Tüm endpoint'ler için OpenAPI 3.0 spec yazılacak. Swagger UI entegrasyonu, request/response örnekleri, hata kodları ve authentication flow dokumentasyonu eklenecek. Postman collection export edilecek.",
     "status": "pending",
@@ -29,7 +29,7 @@
     "createdAt": "2026-01-04T11:15:00.000Z"
   },
   {
-    "id": "d4e5f6a7-b8c9-0123-defa-456789012345",
+    "id": "9357f31d-5a38-4987-9b1b-ff5a6e09eed4",
     "title": "Unit ve Integration Test Kapsamı %80'in Üzerine Çıkarılacak",
     "description": "Mevcut coverage %65. Critical path'ler (auth, task CRUD, validation) için integration testler eklenecek. Jest + Supertest altyapısı kurulumu ve CI pipeline'a test stage'i eklenecek.",
     "status": "pending",
@@ -38,7 +38,7 @@
     "createdAt": "2026-01-06T14:00:00.000Z"
   },
   {
-    "id": "e5f6a7b8-c9d0-1234-efab-567890123456",
+    "id": "7f7337f4-9e90-4445-bf54-c178adb04f69",
     "title": "CI/CD Pipeline Kurulumu (GitHub Actions)",
     "description": "Main branch'e push'ta: lint → test → build → Docker image push → staging deploy. Feature branch'ler için preview environment. Production deploy için manual approval gate.",
     "status": "completed",
@@ -48,7 +48,7 @@
     "updatedAt": "2026-01-12T11:45:00.000Z"
   },
   {
-    "id": "f6a7b8c9-d0e1-2345-fabc-678901234567",
+    "id": "ea57c731-f82e-4c4d-a32d-a35f0dd3d80f",
     "title": "Kimlik Doğrulama ve Yetkilendirme (JWT + RBAC)",
     "description": "Access/Refresh token yapısı, roles: admin, project_manager, developer, viewer. Permission matrix: task.create, task.read, task.update, task.delete, report.read. Middleware olarak express-jwt entegrasyonu.",
     "status": "in-progress",
@@ -58,7 +58,7 @@
     "updatedAt": "2026-01-11T09:15:00.000Z"
   },
   {
-    "id": "g7h8i9j0-k1l2-3456-mnop-789012345678",
+    "id": "3848ed28-6807-4eda-844c-3004a7237e88",
     "title": "Gerçek Zamanlı Bildirimler (WebSocket / Socket.io)",
     "description": "Görev atama, durum değişikliği, yorum eklendiğinde real-time push notification. Redis adapter ile multi-instance scaling. Frontend entegrasyonu için event contract tanımlanacak.",
     "status": "pending",
@@ -67,7 +67,7 @@
     "createdAt": "2026-01-09T15:45:00.000Z"
   },
   {
-    "id": "h8i9j0k1-l2m3-4567-nopq-890123456789",
+    "id": "41e3267c-3c02-4b04-8946-81b63e17187b",
     "title": "Dosya Yükleme ve Depolama (Avatar, Ekler)",
     "description": "Multer ile multipart/form-data handling. S3-compatible storage (MinIO local, AWS S3 prod). Dosya tip/size validasyonu, virus tarama (ClamAV), signed URL ile güvenli indirme.",
     "status": "pending",
@@ -76,7 +76,7 @@
     "createdAt": "2026-01-10T10:00:00.000Z"
   },
   {
-    "id": "i9j0k1l2-m3n4-5678-opqr-901234567890",
+    "id": "594e437f-8547-4565-a506-8b5e20d13961",
     "title": "Performans Optimizasyonu ve Caching (Redis)",
     "description": "Sık sorgulanan endpoint'ler (/tasks, /reports/summary) için Redis cache layer. Cache invalidation stratejisi (write-through). Rate limiting (token bucket) ve compression (gzip) eklenecek.",
     "status": "pending",
@@ -85,7 +85,7 @@
     "createdAt": "2026-01-11T11:30:00.000Z"
   },
   {
-    "id": "j0k1l2m3-n4o5-6789-pqrs-012345678901",
+    "id": "0fb99df3-7ef3-4652-9816-5e706e7bb628",
     "title": "Güvenlik Denetimi ve Penetrasyon Testi Hazırlığı",
     "description": "OWASP Top 10 kontrol listesi: SQLi, XSS, CSRF, IDOR, broken auth. Helmet.js, CORS, CSP header'ları. Dependency audit (npm audit, Snyk). 3. parti pen-test firması ile sözleşme.",
     "status": "completed",

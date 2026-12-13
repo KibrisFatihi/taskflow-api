@@ -69,7 +69,7 @@
 ## 📁 Proje Yapısı
 
 ```
-Taskflow/
+taskflow-api/
 ├── server.js                 # Uygulama giriş noktası
 ├── package.json              # Bağımlılıklar ve scriptler
 ├── README.md                 # Bu dosya
@@ -100,7 +100,7 @@ Taskflow/
 
 ```bash
 # 1. Proje klasörüne gir
-cd Taskflow
+cd taskflow-api
 
 # 2. Bağımlılıkları yükle
 npm install
@@ -219,7 +219,7 @@ GET /tasks/assignee/ahmet
 
 ```json
 {
-  "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "id": "c8aa46f4-bbd9-40b8-b7e9-917465f5c27d",
   "title": "API Dokümantasyonu Yaz",
   "description": "Swagger/OpenAPI spec hazırla ve Postman collection oluştur",
   "status": "in-progress",
@@ -343,16 +343,16 @@ Tüm HTTP istekleri şu formatta loglanır:
 
 **Konsol Çıktısı:**
 ```
-▶ REQUEST  GET /tasks - IP: ::1
-◀ RESPONSE GET /tasks - 200 - 12ms
-▶ REQUEST  POST /tasks - IP: ::1
-◀ RESPONSE POST /tasks - 201 - 8ms
+[2026-01-15T10:30:00.123Z] REQUEST GET /tasks - IP: ::1
+[2026-01-15T10:30:00.135Z] RESPONSE GET /tasks - 200 - 12ms
+[2026-01-15T10:30:01.050Z] REQUEST POST /tasks - IP: ::1
+[2026-01-15T10:30:01.058Z] RESPONSE POST /tasks - 201 - 8ms
 ```
 
 **Dosya (`logs/access.log`):**
 ```
-[2026-01-15T10:30:00.123Z] ▶ REQUEST  GET /tasks - IP: ::1
-[2026-01-15T10:30:00.135Z] ◀ RESPONSE GET /tasks - 200 - 12ms
+[2026-01-15T10:30:00.123Z] REQUEST GET /tasks - IP: ::1
+[2026-01-15T10:30:00.135Z] RESPONSE GET /tasks - 200 - 12ms
 ```
 
 ---
